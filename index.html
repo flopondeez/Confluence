@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Confluence — Trade your rules, not your emotions.</title>
+<meta name="description" content="A pre-trade confluence checklist and trading journal for desktop. Free, offline, Windows." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --base: #080B10;
+    --panel: #0F141B;
+    --raised: #161C25;
+    --border: #232B37;
+    --ink: #E6EDF3;
+    --ink-muted: #8A96A3;
+    --ink-faint: #5B6472;
+    --accent: #3FE0C5;
+    --accent-soft: #1B6D5F;
+    --long: #2ED9A3;
+    --short: #FF4757;
+    --amber: #FFB020;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--base);
+    color: var(--ink);
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.01em; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  a { color: inherit; }
+  ::selection { background: rgba(63,224,197,0.28); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(8,11,16,0.72);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
+  .brand-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 14px rgba(63,224,197,0.7);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--ink-muted); }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; border: 1px solid transparent;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #06110E; box-shadow: 0 0 28px -6px rgba(63,224,197,0.55); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { background: rgba(255,255,255,0.04); border-color: var(--border); color: var(--ink); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 96px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .eyebrow {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--accent); font-weight: 600; margin: 0 0 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .eyebrow::before { content: ""; width: 16px; height: 1px; background: var(--accent); }
+  .hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.04; font-weight: 700; margin: 0 0 20px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p.lede { font-size: 17px; line-height: 1.6; color: var(--ink-muted); max-width: 480px; margin: 0 0 32px; }
+  .hero-ctas { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .hero-note { margin-top: 14px; font-size: 12.5px; color: var(--ink-faint); max-width: 440px; line-height: 1.6; }
+  .hero-note strong { color: var(--ink-muted); }
+
+  /* ---------- Signature: score ring visual ---------- */
+  .ring-card {
+    background: rgba(15,20,27,0.7);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 8px 32px -16px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.03);
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+  .ring-wrap { position: relative; width: 220px; height: 220px; }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-pct {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .ring-pct .num { font-size: 46px; font-weight: 700; color: var(--long); font-family: "Space Grotesk", sans-serif; }
+  .ring-pct .num sup { font-size: 22px; top: -18px; }
+  .ring-pct .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); margin-top: 4px; }
+  .status-pill {
+    width: 100%;
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 14px;
+    background: rgba(46,217,163,0.08); border: 1px solid rgba(46,217,163,0.35);
+  }
+  .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--long); box-shadow: 0 0 12px var(--long); animation: pulse 2.2s ease-in-out infinite; flex-shrink: 0; }
+  .status-pill span { font-weight: 700; font-size: 14.5px; color: var(--long); font-family: "Space Grotesk", sans-serif; }
+  .checklist-mini { width: 100%; display: flex; flex-direction: column; gap: 7px; }
+  .ci { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--ink-muted); }
+  .ci .box { width: 15px; height: 15px; border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .ci .box.on { background: var(--accent); }
+  .ci .box.off { border: 1px solid var(--ink-faint); }
+  .ci.off-row { opacity: 0.55; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  .section-head { max-width: 560px; margin: 0 0 44px; }
+  .section-head .eyebrow { margin-bottom: 12px; }
+  .section-head h2 { font-size: 30px; margin: 0 0 12px; }
+  .section-head p { color: var(--ink-muted); font-size: 15px; line-height: 1.6; margin: 0; }
+
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feature-card {
+    background: rgba(15,20,27,0.6); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; transition: border-color .15s ease;
+  }
+  .feature-card:hover { border-color: rgba(255,255,255,0.15); }
+  .feature-icon {
+    width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    background: rgba(63,224,197,0.1); color: var(--accent); margin-bottom: 16px; font-size: 16px;
+  }
+  .feature-card h3 { font-size: 15.5px; margin: 0 0 8px; }
+  .feature-card p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; margin: 0; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step .step-num { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 12.5px; margin-bottom: 10px; }
+  .step h3 { font-size: 16px; margin: 0 0 8px; }
+  .step p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; margin: 0; }
+
+  .cta-band {
+    text-align: center; padding: 72px 0;
+    border-top: 1px solid var(--border);
+  }
+  .cta-band h2 { font-size: 30px; margin: 0 0 14px; }
+  .cta-band p { color: var(--ink-muted); margin: 0 0 28px; }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 0; }
+  footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer p { margin: 0; font-size: 12.5px; color: var(--ink-faint); }
+  footer .foot-links { display: flex; gap: 20px; font-size: 13px; color: var(--ink-muted); }
+  footer .foot-links a:hover { color: var(--ink); }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .feature-grid, .steps { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-dot, .status-dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="brand-dot"></span>Confluence</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="https://github.com/flopondeez/confluence" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#" id="nav-download">Download</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Free · Windows · Works offline</p>
+      <h1>Trade your rules,<br /><span class="accent">not your emotions.</span></h1>
+      <p class="lede">Confluence is a pre-trade checklist and trading journal that forces you to verify your setup before you're allowed to call it a trade. No cloud, no account — your data stays on your machine.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#" id="hero-download">Download for Windows</a>
+        <a class="btn btn-ghost" href="https://github.com/flopondeez/confluence" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <p class="hero-note"><strong>First run:</strong> Windows SmartScreen may flag the installer since it isn't code-signed yet — click "More info" → "Run anyway." The app itself never phones home.</p>
+    </div>
+
+    <div class="ring-card">
+      <div class="ring-wrap">
+        <svg width="220" height="220" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="97" stroke="#1A212B" stroke-width="14" fill="none" />
+          <circle cx="110" cy="110" r="97" stroke="#2ED9A3" stroke-width="14" fill="none"
+            stroke-linecap="round" stroke-dasharray="609.5" stroke-dashoffset="82"
+            style="filter: drop-shadow(0 0 14px rgba(46,217,163,0.5));" />
+        </svg>
+        <div class="ring-pct">
+          <span class="num">87<sup>%</sup></span>
+          <span class="lbl">Confluence Score</span>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>HIGH QUALITY TRADE</span>
+      </div>
+      <div class="checklist-mini">
+        <div class="ci"><span class="box on"></span>Daily Bias — Bullish</div>
+        <div class="ci"><span class="box on"></span>4H Bias — Bullish</div>
+        <div class="ci"><span class="box on"></span>Liquidity Sweep</div>
+        <div class="ci off-row"><span class="box off"></span>Session Time</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Features</p>
+      <h2>Everything a discretionary trader needs to stay honest</h2>
+      <p>One screen you check before every entry, one place every trade gets logged.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✓</div>
+        <h3>Weighted checklist</h3>
+        <p>Build your own confluence list with custom weights and required items. Miss a required one and the setup is marked invalid, full stop.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⇄</div>
+        <h3>Linked confluences</h3>
+        <p>Connect confluences like 4H and Daily Bias — if they disagree, neither counts toward your score. Catches conflicting bias automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">▤</div>
+        <h3>Trade journal</h3>
+        <p>Log direction, PnL, RR, notes, and a chart screenshot for every trade. Search, sort, filter, and export to CSV or JSON any time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">▲</div>
+        <h3>Real analytics</h3>
+        <p>Win rate, profit factor, expectancy, streaks, and breakdowns by confluence score, confidence, and time of day — built from your own history.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⛁</div>
+        <h3>Fully offline</h3>
+        <p>A local SQLite database on your machine. No login, no cloud sync, no telemetry — nothing leaves your computer.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚙</div>
+        <h3>Yours to configure</h3>
+        <p>Rename confluences, adjust weights, set your minimum score threshold — the checklist adapts to your strategy, not the other way around.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, every trade</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Check your confluences</h3>
+        <p>Before you enter, work through your checklist. The score updates live as a ring and status card — you'll know instantly if this is a real setup.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Log the trade</h3>
+        <p>Once you're in and the trade plays out, record the outcome, PnL, RR, and a screenshot — the confluence score at entry is saved with it automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Review your edge</h3>
+        <p>Analytics builds itself from your journal — which confluences actually win, whether your confidence matches your results, and where your edge is real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="wrap">
+    <h2>Stop trading on impulse.</h2>
+    <p>Free, offline, and yours to configure.</p>
+    <a class="btn btn-primary" href="#">Download for Windows</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Confluence — trade your rules, not your emotions.</p>
+    <div class="foot-links">
+      <a href="https://github.com/flopondeez/confluence" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/flopondeez/confluence/releases" target="_blank" rel="noopener">Releases</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  // EDIT THIS ONE LINE: paste your GitHub Release .exe download URL.
+  // Example: "https://github.com/yourname/confluence/releases/download/v0.1.0/Confluence.Setup.0.1.0.exe"
+  // ============================================================
+  const DOWNLOAD_URL = "https://github.com/flopondeez/Confluence/releases/download/v0.1.0/Confluence.Setup.0.1.0.exe";
+
+  document.querySelectorAll('#nav-download, #hero-download, .cta-band .btn-primary').forEach(el => {
+    if (DOWNLOAD_URL && !DOWNLOAD_URL.startsWith('PASTE_')) el.setAttribute('href', DOWNLOAD_URL);
+  });
+</script>
+
+</body>
+</html>
